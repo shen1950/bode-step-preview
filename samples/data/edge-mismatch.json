@@ -1,0 +1,130 @@
+{
+  "schema": "test-control-calc/control-frequency/v1",
+  "tool": "test-control-calc",
+  "version": "1.0.0",
+  "command": "control-frequency",
+  "model": "classic-frequency-response-margins-step-response-pid-initial",
+  "disclaimer": "手写边界样例：仅用于验证长度不一致、null 裕度与转义，不代表真实计算结果。<b>不应作为 HTML 解析</b>",
+  "metadata": {
+    "generated_at": "2026-12-18T00:00:00Z",
+    "scan": { "grid_points": 4, "truncated_gain_crossovers": false, "truncated_phase_crossovers": false }
+  },
+  "inputs": {
+    "model": "poly",
+    "num_input": "1",
+    "den_input": "0,1,1",
+    "gain": null,
+    "tau_s": null,
+    "lags_s": null,
+    "delay_s": 0,
+    "freq_min_hz": 0.01,
+    "freq_max_hz": 10,
+    "freq_min_source": "user",
+    "freq_max_source": "user",
+    "points": 4,
+    "spacing": "log",
+    "pid_methods": null,
+    "pid_type": null,
+    "imc_lambda_s": null,
+    "step_points": 101,
+    "step_t_end_s_input": null,
+    "note_custom": "<script>alert('input')</script>"
+  },
+  "units": {
+    "frequency": "Hz",
+    "magnitude": "dB（20·log10|G|）",
+    "phase": "deg（连续展开相位）",
+    "bandwidth": "Hz",
+    "time": "s"
+  },
+  "system": {
+    "model": "poly",
+    "num_ascending": [1],
+    "den_ascending": [0, 1, 1],
+    "delay_s": 0,
+    "transfer_function": "G(s) = 1 / (s·(1 + s))",
+    "coefficient_order": "ascending powers of s",
+    "order": 2,
+    "relative_degree": 2,
+    "integrator_order": 1,
+    "zeros_at_origin": 0,
+    "poles": [
+      { "re": -1, "im": 0 },
+      { "re": 0, "im": 0 }
+    ],
+    "zeros": [],
+    "dc_gain": null,
+    "dc_gain_db": null,
+    "open_loop_has_rhp_poles": false,
+    "open_loop_has_rhp_zeros": false,
+    "non_minimum_phase": false,
+    "rhp_pole_count": 0,
+    "rhp_zero_count": 0,
+    "imaginary_axis_pole_count": 0,
+    "near_pole_zero_cancellations": [],
+    "roots_converged": true,
+    "closed_loop_stable": true,
+    "closed_loop_marginal": false,
+    "closed_loop_poles": [
+      { "re": -0.5, "im": 0.8660254 },
+      { "re": -0.5, "im": -0.8660254 }
+    ],
+    "closed_loop_poles_evaluated": true,
+    "closed_loop_note": "单位负反馈闭环特征方程 den(s) + num(s) = 0 的数值根",
+    "closed_loop_dc_gain": 1,
+    "closed_loop_dc_gain_note": "积分型对象极限 T(0) = 1"
+  },
+  "freq_hz": [0.01, 0.1, 1, 10],
+  "magnitude_db": [40, 20, 0, -20],
+  "phase_deg": [-90, -95.7106, null, -174.2894],
+  "margins": {
+    "gain_margin_db": null,
+    "gain_margin_linear": null,
+    "gain_margin_infinite": false,
+    "phase_crossover_hz": null,
+    "phase_margin_deg": null,
+    "gain_crossover_hz": 0.5,
+    "delay_margin_s": null,
+    "bandwidth_hz": null,
+    "bandwidth_rad_s": null,
+    "bandwidth_reason": "闭环直流增益无效，无法确定 −3 dB 带宽 <script>alert('bw')</script>",
+    "closed_loop_dc_gain": null,
+    "closed_loop_dc_gain_db": null,
+    "phase_margin_undefined_reason": "无有效增益穿越（|G| 始终 > 1）",
+    "phase_crossover_list": [],
+    "gain_crossover_list": [],
+    "definitions": {
+      "gain_margin_db": "20·log10(1/|G(jω_pc)|)"
+    }
+  },
+  "step_response": {
+    "t_unit": "s",
+    "y_unit": "单位阶跃输入下的输出",
+    "model": "单位负反馈闭环 T(s)=G(s)/(1+G(s))，输入为单位阶跃 r(t)=1(t)",
+    "t_end_s": 4,
+    "t_end_source": "user",
+    "points": 5,
+    "available": true,
+    "t": [0, 1, 2, 3, 4],
+    "y": [0, 0.6321, 0.8647],
+    "method": "精确零阶保持（ZOH）矩阵指数离散化",
+    "dt_internal_s": 0.01,
+    "substeps_per_output_interval": 1,
+    "final_value": 1,
+    "max_value": 1.02,
+    "min_value": 0,
+    "approximate": false
+  },
+  "pid": null,
+  "assumptions": [
+    "长度不一致样例：step_response.t 有 5 个点，y 只有 3 个点，应按共同前缀绘制并告警",
+    "转义样例：<img src=x onerror=alert('assumption')>"
+  ],
+  "warnings": [
+    "数据一致性：step_response 的 t 与 y 长度不一致（5 vs 3）",
+    "<script>alert('warning')</script>"
+  ],
+  "not_evaluated": [
+    "手写边界样例，未做任何数值计算"
+  ]
+}

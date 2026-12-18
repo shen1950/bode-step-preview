@@ -1,0 +1,77 @@
+{
+  "$schema": "@dp-bohrium/widget-sdk/schemas/widget-plugin-manifest.schema.json",
+  "name": "bode-step-preview",
+  "version": "0.1.0",
+  "displayName": "伯德图与阶跃响应预览",
+  "description": "把 test-control-calc 的 control-frequency 控制频域 JSON（schema: test-control-calc/control-frequency/v1）渲染为中文可视化：对数频率伯德图（幅值 dB 与连续相位 °）、增益/相位裕度与穿越频率标记、闭环单位阶跃响应曲线、裕度/带宽/延迟裕度指标卡、PID 初值表（ZN/IMC 可用项与不可用原因）、系统与输入参数摘要、假设/警告/未评估项与免责声明。对 margins 为 null/无穷、阶跃长度不一致、缺字段、畸形、非本 schema（含 acquisition-plan/普通 JSON）与空文件友好降级。",
+  "entry": "src/widget.ts",
+  "activationEvents": [
+    "workspace-file-opened"
+  ],
+  "capabilities": {
+    "files": {
+      "metadata": true,
+      "read": true
+    }
+  },
+  "contributes": {
+    "widget": {
+      "type": "file-preview",
+      "extensions": [
+        "json"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "default",
+      "title": "二阶积分对象（真实样例：无相位穿越，GM=∞，PID 不适用）",
+      "request": "samples/default.json"
+    },
+    {
+      "id": "fopdt-pid",
+      "title": "FOPDT 延时对象（真实样例：ZN/IMC 初值全部可用）",
+      "request": "samples/fopdt-pid.json"
+    },
+    {
+      "id": "unstable",
+      "title": "大延时不稳定系统（真实样例：GM/PM 为负，阶跃发散）",
+      "request": "samples/unstable.json"
+    },
+    {
+      "id": "unstable-rhp",
+      "title": "右半平面极点对象（真实样例：闭环不稳定、无穿越）",
+      "request": "samples/unstable-rhp.json"
+    },
+    {
+      "id": "edge-mismatch",
+      "title": "边界样例：阶跃 t/y 长度不一致、null 裕度、转义载荷",
+      "request": "samples/edge-mismatch.json"
+    },
+    {
+      "id": "missing-fields",
+      "title": "缺字段降级（缺少 freq_hz）",
+      "request": "samples/missing-fields.json"
+    },
+    {
+      "id": "malformed",
+      "title": "畸形/截断 JSON 降级（含转义载荷）",
+      "request": "samples/malformed.json"
+    },
+    {
+      "id": "other-json",
+      "title": "非本 schema：acquisition-plan 降级",
+      "request": "samples/other-json.json"
+    },
+    {
+      "id": "plain-json",
+      "title": "普通 JSON 降级（含转义载荷）",
+      "request": "samples/plain-json.json"
+    },
+    {
+      "id": "empty",
+      "title": "空文件降级",
+      "request": "samples/empty.json"
+    }
+  ]
+}

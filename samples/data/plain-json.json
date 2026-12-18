@@ -1,0 +1,10 @@
+{
+  "title": "普通配置文件（非控制频域结果）",
+  "owner": "<img src=x onerror=alert('plain-json')>",
+  "sample_rate_hz": 1000,
+  "channels": ["motor_a", "motor_b"],
+  "nested": {
+    "note": "<script>alert('nested')</script>",
+    "enabled": true
+  }
+}

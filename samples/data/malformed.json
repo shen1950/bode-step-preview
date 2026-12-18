@@ -1,0 +1,12 @@
+{
+  "schema": "test-control-calc/control-frequency/v1",
+  "tool": "test-control-calc",
+  "version": "1.0.0",
+  "disclaimer": "畸形样例：下面这段 JSON 被截断 <script>alert('xss')</script>",
+  "freq_hz": [0.01, 0.1, 1.0],
+  "magnitude_db": [40.0, 20.0, 0.0],
+  "phase_deg": [-90.0, -135.0, -170.0],
+  "warnings": ["<img src=x onerror=alert('malformed')>"],
+  "margins": {
+    "gain_margin_db": 12.5,
+    "phase_margin_deg": 45.0

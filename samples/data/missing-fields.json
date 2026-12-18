@@ -1,0 +1,32 @@
+{
+  "schema": "test-control-calc/control-frequency/v1",
+  "tool": "test-control-calc",
+  "version": "1.0.0",
+  "command": "control-frequency",
+  "model": "classic-frequency-response-margins-step-response-pid-initial",
+  "disclaimer": "缺字段降级样例：schema 正确但核心绘图字段缺失或形状不符。",
+  "metadata": {
+    "generated_at": "2026-12-18T00:00:00Z"
+  },
+  "inputs": {
+    "model": "poly",
+    "num_input": "1",
+    "den_input": "0,1,1"
+  },
+  "units": {
+    "frequency": "Hz"
+  },
+  "system": {
+    "model": "poly",
+    "delay_s": 0,
+    "transfer_function": "G(s) = 1 / (s·(1 + s))"
+  },
+  "magnitude_db": [40, 20, 0],
+  "phase_deg": [-90, -135, -170],
+  "margins": null,
+  "step_response": null,
+  "pid": null,
+  "assumptions": ["缺字段样例，仅用于验证降级页"],
+  "warnings": [],
+  "not_evaluated": []
+}
